@@ -22,7 +22,7 @@
 			<div class="product-options-sec radio-options">
 				
 				{* If we only have one required option replace with hidden field *}
-				{if $option.required && count($option.values)===1}
+				{* not for a group set to "Yes, customer must choose" (CubeCart 6.9.0, cubecart/v6#4796) *}{if $option.required && count($option.values)===1 && empty($option.must_choose)}
 					<label for="option_{$option.option_id}" class="return option-title">{if empty($option.option_description)}{$option.option_name}{else}{$option.option_description}{/if}</label>
 					<div>{$option.values.0.value_name}{if $option.values.0.price}<span class="option-cost">{$option.values.0.symbol}{$option.values.0.price}</span>{/if}</div>
 					<input type="hidden" name="productOptions[{$option.option_id}]" id="option_{$option.option_id}" value="{$option.values.0.assign_id}"{if !$CTRL_HIDE_PRICES} data-price="{$option.values.0.decimal_price}"{/if}>
@@ -31,7 +31,7 @@
 					<div id="error_option_{$option.option_id}">
 						{foreach from=$option.values item=value name=options}
 							<div>
-								<input type="radio" name="productOptions[{$option.option_id}]" id="rad_option_{$value.assign_id}" value="{$value.assign_id}" class="nomarg{if $value.absolute_price == '1'} absolute{/if}"{if empty($_POST) && !empty($value.option_default)} checked="checked"{/if}{if !$CTRL_HIDE_PRICES} data-price="{$value.decimal_price}"{/if}{if $smarty.foreach.options.first} rel="error_option_{$option.option_id}" {if $option.required}required{/if}{/if}>
+								<input type="radio" name="productOptions[{$option.option_id}]" id="rad_option_{$value.assign_id}" value="{$value.assign_id}" class="nomarg{if $value.absolute_price == '1'} absolute{/if}"{if empty($_POST) && !empty($value.option_default) && empty($option.must_choose)} checked="checked"{/if}{if !$CTRL_HIDE_PRICES} data-price="{$value.decimal_price}"{/if}{if $smarty.foreach.options.first} rel="error_option_{$option.option_id}" {if $option.required}required{/if}{/if}>
 								 <label for="rad_option_{$value.assign_id}" class="return">{$value.value_name}{if $value.price}<span class="option-cost">{$value.symbol}{$value.price}</span>{/if}</label>
 							</div>
 						{/foreach}
@@ -47,7 +47,7 @@
 			<div class="product-options-sec select-options">
 				
 				{* If we only have one required option replace with hidden field *}
-				{if $option.required && count($option.values)===1}
+				{* not for a group set to "Yes, customer must choose" (CubeCart 6.9.0, cubecart/v6#4796) *}{if $option.required && count($option.values)===1 && empty($option.must_choose)}
 					<label for="option_{$option.option_id}" class="return option-title">{if empty($option.option_description)}{$option.option_name}{else}{$option.option_description}{/if}</label>
 					<div>{$option.values.0.value_name}{if $option.values.0.price}<span class="option-cost">{$option.values.0.symbol}{$option.values.0.price}</span>{/if}</div>
 					<input type="hidden" name="productOptions[{$option.option_id}]" id="option_{$option.option_id}" value="{$option.values.0.assign_id}"{if !$CTRL_HIDE_PRICES} data-price="{$option.values.0.decimal_price}"{/if}>
@@ -56,7 +56,7 @@
 					<select name="productOptions[{$option.option_id}]" id="option_{$option.option_id}" class="form-control" {if $option.required}required{/if}>
 						<option value="">{$LANG.form.please_select}</option>
 						{foreach from=$option.values item=value}
-							<option value="{$value.assign_id}"{if $value.absolute_price == '1'}class="absolute"{/if}{if empty($_POST) && !empty($value.option_default)} selected="selected"{/if}{if !$CTRL_HIDE_PRICES} data-price="{$value.decimal_price}"{/if}>{$value.value_name} {if $value.price} {$value.symbol}{$value.price}{/if}</option>
+							<option value="{$value.assign_id}"{if $value.absolute_price == '1'}class="absolute"{/if}{if empty($_POST) && !empty($value.option_default) && empty($option.must_choose)} selected="selected"{/if}{if !$CTRL_HIDE_PRICES} data-price="{$value.decimal_price}"{/if}>{$value.value_name} {if $value.price} {$value.symbol}{$value.price}{/if}</option>
 						{/foreach}
 					</select>
 				{/if}
