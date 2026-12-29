@@ -13,11 +13,11 @@
 <div class="row">
    <div class="col-xs-12 text-center">
         {if $RECAPTCHA=='2'}
-        {include file='templates/element.recaptcha.php' ga_fid=$ga_fid}
+        {include file='templates/element.recaptcha.php' ga_fid=$ga_fid defer=$defer|default:false}
         {else if $RECAPTCHA=='4'}
-        {include file='templates/element.hcaptcha.php' ga_fid=$ga_fid}
+        {include file='templates/element.hcaptcha.php' ga_fid=$ga_fid defer=$defer|default:false}
         {else if $RECAPTCHA=='5'}
-        {include file='templates/element.turnstile.php' ga_fid=$ga_fid}
+        {include file='templates/element.turnstile.php' ga_fid=$ga_fid defer=$defer|default:false}
         {/if}
     </div>
 </div>
